@@ -1,0 +1,47 @@
+# Single source of truth for agents, maps and tag vocabulary.
+# Editing this file changes the bot's keyboards, captions and indexes — no code changes needed.
+#
+# Rules:
+#   * `code` values are stable identifiers: they end up in setup IDs (KJ-ASC-B-03) and in
+#     callback data. Never rename a code that is already in use — add a new one instead.
+#   * Tags are rendered as hashtags, so they may contain only letters, digits and "_".
+
+agents:
+  - { code: KJ, name: Killjoy,   emoji: "🔧", utility: [turret, alarmbot, nanoswarm, lockdown] }
+  - { code: CY, name: Cypher,    emoji: "🕵️", utility: [trapwire, cage, spycam] }
+  - { code: DL, name: Deadlock,  emoji: "🧊", utility: [gravnet, sonic_sensor, barrier_mesh] }
+  - { code: VY, name: Vyse,      emoji: "🌹", utility: [razorvine, shear, arc_rose] }
+  - { code: CH, name: Chamber,   emoji: "🎩", utility: [trademark, rendezvous] }
+  - { code: SV, name: Sova,      emoji: "🏹", utility: [recon_bolt, shock_bolt, owl_drone] }
+  - { code: VP, name: Viper,     emoji: "🐍", utility: [snake_bite, poison_cloud, toxic_screen] }
+  - { code: BR, name: Brimstone, emoji: "🔥", utility: [incendiary, sky_smoke, stim_beacon] }
+  - { code: KO, name: "KAY/O",   emoji: "🤖", utility: [fragment, zeropoint, flashdrive] }
+  - { code: FD, name: Fade,      emoji: "👁️", utility: [haunt, prowler, seize] }
+
+maps:
+  - { code: ASC, name: Ascent,   sites: [A, B] }
+  - { code: BND, name: Bind,     sites: [A, B] }
+  - { code: HVN, name: Haven,    sites: [A, B, C] }
+  - { code: SPL, name: Split,    sites: [A, B] }
+  - { code: LTS, name: Lotus,    sites: [A, B, C] }
+  - { code: SNS, name: Sunset,   sites: [A, B] }
+  - { code: ICE, name: Icebox,   sites: [A, B] }
+  - { code: BRZ, name: Breeze,   sites: [A, B] }
+  - { code: PRL, name: Pearl,    sites: [A, B] }
+  - { code: FRC, name: Fracture, sites: [A, B] }
+  - { code: ABS, name: Abyss,    sites: [A, B] }
+  - { code: CRD, name: Corrode,  sites: [A, B] }
+
+# "Mid" is added to every map's site list automatically.
+sides:
+  - { code: attack,  label: "⚔️ Атака" }
+  - { code: defense, label: "🛡 Захист" }
+
+purposes:
+  - { code: execute,    label: "Вихід на сайт" }
+  - { code: postplant,  label: "Постплант" }
+  - { code: retake,     label: "Ретейк" }
+  - { code: anchor,     label: "Якір / утримання" }
+  - { code: flankwatch, label: "Контроль флангу" }
+  - { code: lurk,       label: "Лурк" }
+  - { code: info,       label: "Інфо" }

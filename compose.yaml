@@ -1,0 +1,36 @@
+name: setups-bot
+
+services:
+  bot:
+    image: ${IMAGE:-ghcr.io/noxame/valorant-setups-bot}:${TAG:-latest}
+    build:
+      context: .
+      args:
+        VERSION: ${TAG:-dev}
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - bot-data:/app/data
+      # Mounted so the tag vocabulary can be edited without rebuilding the image.
+      - ./config/catalog.yaml:/app/config/catalog.yaml:ro
+    # Hardening: immutable filesystem, no privileges, bounded resources.
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  bot-data:
